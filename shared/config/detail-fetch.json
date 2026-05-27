@@ -1,0 +1,30 @@
+{
+  "_comment": "Triggers and tunables for the listing detail-page fetcher. A detail fetch hits a listing's eBay page to capture item specifics, shipping, and seller info — fields the sold-search results page doesn't carry. Gated to keep request budget bounded (~29% selectivity).",
+
+  "triggers": {
+    "priceThresholdCents": 5000,
+    "minTitleWords": 5,
+    "qualityFlags": [
+      "japanese_card",
+      "bundle_or_lot",
+      "proxy_or_reprint",
+      "suspiciously_low_graded_price"
+    ]
+  },
+
+  "description": {
+    "_comment": "Phase 1A decision: skip description entirely (separate iframe request, noisy content). Reserved column exists in DB; revisit in Phase 2.",
+    "fetch": false
+  },
+
+  "retry": {
+    "attempts": 3,
+    "baseDelayMs": 1000
+  },
+
+  "render": {
+    "_comment": "eBay serves multiple listing-page layouts; item specifics render lazily.",
+    "specificsWaitMs": 6000,
+    "postLoadSettleMs": 900
+  }
+}

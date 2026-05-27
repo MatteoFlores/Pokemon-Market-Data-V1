@@ -1,0 +1,15 @@
+{
+  "name": "pokemon-market-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pokemon card market data pipeline — scraper, ML, shared data",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "scrape": "pnpm --filter scraper scrape",
+    "coordinator": "pnpm --filter coordinator start",
+    "lint": "pnpm -r lint"
+  },
+  "packageManager": "pnpm@9.12.0"
+}

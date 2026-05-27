@@ -1,0 +1,63 @@
+{
+  "_comment": "Shared runtime config for the scraper. Paths are resolved relative to repo root unless DATA_DIR env var overrides.",
+
+  "paths": {
+    "dataDir": "data",
+    "scraperDb": "data/scraper.db",
+    "coordinatorDb": "data/coordinator.db",
+    "imagesDir": "data/images",
+    "cardsJson": "shared/data/cards.json",
+    "setsJson": "shared/data/sets.json"
+  },
+
+  "ebay": {
+    "_comment": "_sop=10 = Sold: Most Recent (enables cutoffDate short-circuit during incremental runs).",
+    "soldSearchBase": "https://www.ebay.com/sch/i.html",
+    "soldSearchParams": {
+      "LH_Sold": "1",
+      "LH_Complete": "1",
+      "_sop": "10",
+      "_ipg": "240"
+    },
+    "maxPagesPerQuery": 20,
+    "maxPagesPerSetPsaActive": 10
+  },
+
+  "rateLimits": {
+    "_comment": "Random delays in ms; ranges [min, max].",
+    "searchPage": [2000, 4000],
+    "detailPage": [400, 900],
+    "imageDownload": [50, 150],
+    "pardonBackoffMs": 6000
+  },
+
+  "workers": {
+    "search": 2,
+    "detail": 3,
+    "imageParallelPerListing": 4
+  },
+
+  "images": {
+    "maxPerListing": 8,
+    "ebayCdnSizeSegment": "s-l1600",
+    "requestTimeoutMs": 15000,
+    "shardWidth": 2
+  },
+
+  "recovery": {
+    "maxConsecutiveFailures": 5,
+    "detailRetryAttempts": 3
+  },
+
+  "browser": {
+    "headless": true,
+    "closeTimeoutMs": 15000,
+    "blockResourcePatterns": [
+      "**/*.woff*",
+      "**/*.mp4",
+      "**/googletagmanager*/**",
+      "**/doubleclick*/**",
+      "**/googlesyndication*/**"
+    ]
+  }
+}

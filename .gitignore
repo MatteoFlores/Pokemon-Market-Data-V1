@@ -1,0 +1,41 @@
+# Node
+node_modules/
+.pnpm-store/
+*.log
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data (scraper.db, coordinator.db, images/) — anchored to repo root
+# so shared/data/ is NOT ignored.
+/data/
+
+# ML model artifacts (large)
+apps/ml-pipeline/models/*
+!apps/ml-pipeline/models/.gitkeep
+
+# Env
+.env
+.env.local
+
+# Claude Code per-machine settings
+.claude/settings.local.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Playwright
+test-results/
+playwright-report/

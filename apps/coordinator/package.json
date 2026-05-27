@@ -1,0 +1,16 @@
+{
+  "name": "coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=../../.env src/index.js",
+    "start:no-env": "node src/index.js"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "better-sqlite3": "^11.3.0",
+    "pino": "^9.4.0"
+  }
+}
